@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - LabTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body"> <nav class="sidebar">
+    <h2>LabTech</h2>
+        <p style="color: #fff; padding: 0 20px; font-size: 0.9rem;">Usuário: <strong>{{ nome_usuario }}</strong></p>
+        <hr style="margin: 10px 20px; border: 0.5px solid #555;">
+        <ul>
+            <li><a href="/dashboard_usuario">Nova Reserva</a></li>
+            <li><a href="/minhas_reservas_page">Minhas Reservas</a></li>
+            <li><a href="/">Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>Painel do Professor</h1>
+            <p>Selecione um laboratório para realizar sua reserva.</p>
+        </header>
+
+        <section class="management">
+            <h2>Laboratórios Disponíveis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Laboratório</th>
+                        <th>Capacidade</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lab in laboratorios %}
+                    <tr>
+                        <td>{{ lab.nome }}</td>
+                        <td>{{ lab.capacidade }} alunos</td>
+                        <td>
+                            <button class="btn-login" style="width: auto; padding: 5px 15px;" 
+                                    onclick="abrirCalendario('{{ lab.id }}', '{{ lab.nome }}')">
+                                Ver Calendário
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modal-calendario" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <h2 id="nome-lab-modal">Nome do Lab</h2>
+
+            <div class="turma-selecao">
+                <label for="select-turma">Sua Turma:</label>
+                <select id="select-turma">
+                    <option value="">-- Escolha uma turma --</option>
+                </select>
+            </div>
+
+            <div class="calendario-header">
+                <button onclick="mudarMes(-1)">◀</button>
+                <span id="mes-ano">Mês Ano</span>
+                <button onclick="mudarMes(1)">▶</button>
+            </div>
+            <div class="calendario-grid" id="calendario-grid"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

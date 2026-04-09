@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Laboratório</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <main class="content" style="margin-left: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+        <div class="card" style="width: 100%; max-width: 400px; box-sizing: border-box;">
+            <h2>Editar Laboratório</h2>
+            <form method="POST">
+                <label>Nome:</label>
+                <input type="text" name="nome" value="{{ lab.nome }}" required style="width:100%; margin-bottom:15px; padding:8px;">
+                <label>Capacidade:</label>
+                <input type="number" name="capacidade" value="{{ lab.capacidade }}" required style="width:100%; margin-bottom:15px; padding:8px;">
+                <button type="submit" class="btn-edit" style="width:100%; border:none; padding:10px;">Salvar Alterações</button>
+                <a href="/gerenciar_laboratorios" style="display:block; text-align:center; margin-top:10px; color:#666;">Cancelar</a>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

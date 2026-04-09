@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Reservas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <nav class="sidebar">
+        <h2>LabTech</h2>
+        <p style="color: #fff; padding: 0 20px; font-size: 0.9rem;">Usuário: <strong>{{ nome_usuario }}</strong></p>
+        <hr style="margin: 10px 20px; border: 0.5px solid #555;">
+        <ul>
+            <li><a href="/dashboard_usuario">Nova Reserva</a></li>
+            <li><a href="/minhas_reservas_page">Minhas Reservas</a></li>
+            <li><a href="/">Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>Minhas Reservas</h1>
+        <section class="management">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Laboratório</th>
+                        <th>Turma</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reserva in reservas %}
+                    <tr>
+                        <td>{{ reserva.data }}</td>
+                        <td>{{ reserva.lab }}</td>
+                        <td>{{ reserva.turma }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Professores - LabTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <nav class="sidebar">
+        <h2>LabTech Admin</h2>
+        <ul>
+            <li><a href="/dashboard_admin">Dashboard</a></li>
+            <li><a href="/gerenciar_laboratorios">Gerenciar Laboratórios</a></li>
+            <li><a href="/gerenciar_professores">Gerenciar Professores</a></li>
+            <li><a href="/gerenciar_turmas">Gerenciar Turmas</a></li>
+            <li><a href="/logout">Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>Gerenciar Professores</h1>
+        
+        <section class="management">
+            <div class="card">
+                <h3>Cadastrar Novo Professor</h3>
+                <form action="/gerenciar_professores" method="POST" style="display: flex; gap: 10px; align-items: flex-end;">
+                    <div style="flex: 1;">
+                        <label>Usuário/Login:</label>
+                        <input type="text" name="usuario" required style="width: 100%; padding: 8px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Senha:</label>
+                        <input type="password" name="senha" required style="width: 100%; padding: 8px;">
+                    </div>
+                    <button type="submit" class="btn-edit" style="border:none; padding: 10px 20px; height: 35px;">Cadastrar</button>
+                </form>
+            </div>
+
+            <table style="margin-top: 30px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome de Usuário</th>
+                        <th>Tipo</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prof in professores %}
+                    <tr>
+                        <td>{{ prof.id }}</td>
+                        <td>{{ prof.usuario }}</td>
+                        <td><span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">Professor</span></td>
+                        <td>
+                            <a href="/excluir_professor/{{ prof.id }}" class="btn-delete" 
+                               onclick="return confirm('Excluir este acesso? O professor não poderá mais logar.')"
+                               style="background: #e74c3c; color: white; text-decoration:none; font-size: 0.8rem; padding: 5px 10px; border-radius: 4px;">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

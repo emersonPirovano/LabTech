@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Turmas - LabTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <nav class="sidebar">
+        <h2>LabTech Admin</h2>
+        <ul>
+            <li><a href="/dashboard_admin">Dashboard</a></li>
+            <li><a href="/gerenciar_laboratorios">Gerenciar Laboratórios</a></li>
+            <li><a href="/gerenciar_professores">Gerenciar Professores</a></li>
+            <li><a href="/gerenciar_turmas">Gerenciar Turmas</a></li>
+            <li><a href="/logout">Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>Gerenciar Turmas</h1>
+        
+        <section class="management">
+            <div class="card">
+                <h3>Cadastrar Nova Turma</h3>
+                <form action="/gerenciar_turmas" method="POST" style="display: flex; gap: 10px; align-items: flex-end;">
+                    <div style="flex: 2;">
+                        <label>Nome da Turma:</label>
+                        <input type="text" name="nome" placeholder="Ex: 3º Ano Ensino Médio" required style="width: 100%; padding: 8px;">
+                    </div>
+                    <button type="submit" class="btn-edit" style="border:none; padding: 10px 20px; height: 35px;">Cadastrar</button>
+                </form>
+            </div>
+
+            <table style="margin-top: 30px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome da Turma</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for turma in turmas %}
+                    <tr>
+                        <td>{{ turma.id }}</td>
+                        <td>{{ turma.nome }}</td>
+                        <td>
+                            <a href="/excluir_turma/{{ turma.id }}" class="btn-delete" 
+                               onclick="return confirm('Excluir esta turma? Reservas antigas desta turma podem ser afetadas.')"
+                               style="background: #e74c3c; color: white; text-decoration:none; font-size: 0.8rem; padding: 5px 10px; border-radius: 4px;">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

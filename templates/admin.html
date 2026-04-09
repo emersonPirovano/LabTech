@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - LabTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+
+    <nav class="sidebar">
+        <h2>LabTech Admin</h2>
+        <ul>
+<ul>
+        <li><a href="/dashboard_admin">Dashboard</a></li>
+        <li><a href="/gerenciar_laboratorios">Gerenciar Laboratórios</a></li>
+        <li><a href="/gerenciar_professores">Gerenciar Professores</a></li>
+        <li><a href="/gerenciar_turmas">Gerenciar Turmas</a></li>
+        <li><a href="/logout">Sair</a></li>
+        </ul>
+    </nav>
+
+<main class="content">
+        <header>
+            <h1>Painel de Controle</h1>
+            <p>Bem-vindo, {{ nome_usuario }}.</p>
+        </header>
+
+<section class="stats">
+    <div class="card">
+        <h3>Salas Totais</h3>
+        <p>{{ laboratorios|length }}</p>
+    </div>
+    <div class="card">
+        <h3>Turmas Cadastradas</h3>
+        <p>{{ total_turmas }}</p>
+    </div>
+    <div class="card">
+        <h3>Professores</h3>
+        <p>{{ total_profs }}</p> 
+    </div>
+</section>
+
+        <section class="management">
+            <h2>Gerenciamento de Laboratórios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Laboratório</th>
+                        <th>Capacidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lab in laboratorios %}
+                    <tr>
+                        <td>
+                            <button class="btn-lab" onclick="abrirCalendario('{{ lab.id }}', '{{ lab.nome }}')">
+                                {{ lab.nome }}
+                            </button>
+                        </td>
+                        <td>{{ lab.capacidade }} alunos</td>
+                        <td>
+                            <a href="/editar_laboratorio/{{ lab.id }}" class="btn-edit" style="text-decoration: none;">Editar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+<div id="modal-calendario" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        <h2 id="nome-lab-modal">Nome do Lab</h2>
+        <div class="calendario-header">
+            <button onclick="mudarMes(-1)">◀</button>
+            <span id="mes-ano">Mês Ano</span>
+            <button onclick="mudarMes(1)">▶</button>
+        </div>
+        <div class="calendario-grid" id="calendario-grid"></div>
+    </div>
+</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
